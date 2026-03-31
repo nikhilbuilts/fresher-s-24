@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Freshers Party 2024 🎉</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --pink: #ff4d8d;
+        --purple: #8b2fc9;
+        --gold: #ffd700;
+        --sky: #00cfff;
+        --bg: #0d0020;
+      }
+
+      body {
+        min-height: 100vh;
+        background: var(--bg);
+        font-family: "Nunito", sans-serif;
+        overflow-x: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* ── STARS BG ── */
+      .stars {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background:
+          radial-gradient(ellipse at 20% 20%, #1a003a 0%, transparent 60%),
+          radial-gradient(ellipse at 80% 80%, #001a3a 0%, transparent 60%),
+          #0d0020;
+        overflow: hidden;
+      }
+      .star {
+        position: absolute;
+        border-radius: 50%;
+        background: white;
+        animation: twinkle var(--d) ease-in-out infinite alternate;
+      }
+      @keyframes twinkle {
+        from {
+          opacity: 0.1;
+          transform: scale(0.8);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1.2);
+        }
+      }
+
+      /* ── LANDING PAGE ── */
+      #landing {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        width: 100%;
+        padding: 30px 20px;
+        text-align: center;
+      }
+
+      .landing-title {
+        font-family: "Pacifico", cursive;
+        font-size: 2.6rem;
+        color: #fff;
+        text-shadow:
+          0 0 20px var(--pink),
+          0 0 40px var(--purple);
+        margin-bottom: 6px;
+        animation: glow 2.5s ease-in-out infinite alternate;
+      }
+      @keyframes glow {
+        from {
+          text-shadow:
+            0 0 20px var(--pink),
+            0 0 40px var(--purple);
+        }
+        to {
+          text-shadow:
+            0 0 35px var(--sky),
+            0 0 60px var(--pink);
+        }
+      }
+
+      .landing-sub {
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 4px;
+        color: var(--gold);
+        margin-bottom: 50px;
+        text-transform: uppercase;
+        opacity: 0.85;
+      }
+
+      .btn-fresher {
+        position: relative;
+        padding: 18px 44px;
+        font-family: "Pacifico", cursive;
+        font-size: 1.3rem;
+        color: #fff;
+        background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+        border: none;
+        border-radius: 60px;
+        cursor: pointer;
+        box-shadow:
+          0 0 30px rgba(255, 77, 141, 0.6),
+          0 8px 30px rgba(0, 0, 0, 0.4);
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+        overflow: hidden;
+        z-index: 1;
+      }
+      .btn-fresher::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, var(--sky) 0%, var(--pink) 100%);
+        opacity: 0;
+        border-radius: 60px;
+        transition: opacity 0.3s;
+      }
+      .btn-fresher:active {
+        transform: scale(0.95);
+      }
+      .btn-fresher:hover::before {
+        opacity: 1;
+      }
+      .btn-fresher span {
+        position: relative;
+        z-index: 2;
+      }
+
+      .btn-pulse {
+        position: absolute;
+        inset: -4px;
+        border-radius: 64px;
+        border: 2px solid var(--pink);
+        opacity: 0;
+        animation: pulse-ring 2s ease-out infinite;
+      }
+      @keyframes pulse-ring {
+        0% {
+          transform: scale(1);
+          opacity: 0.7;
+        }
+        100% {
+          transform: scale(1.35);
+          opacity: 0;
+        }
+      }
+
+      /* ── OVERLAY ── */
+      #overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(6px);
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      #overlay.show {
+        display: flex;
+        animation: fadeIn 0.4s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* ── CARD ── */
+      .card {
+        position: relative;
+        width: 100%;
+        max-width: 390px;
+        background: linear-gradient(
+          160deg,
+          #1a0035 0%,
+          #0a001f 60%,
+          #001030 100%
+        );
+        border: 1.5px solid rgba(255, 255, 255, 0.12);
+        border-radius: 28px;
+        padding: 32px 24px 36px;
+        text-align: center;
+        box-shadow:
+          0 0 60px rgba(139, 47, 201, 0.5),
+          0 20px 60px rgba(0, 0, 0, 0.6);
+        overflow: hidden;
+        animation: cardPop 0.5s cubic-bezier(0.17, 0.67, 0.35, 1.4) forwards;
+      }
+      @keyframes cardPop {
+        from {
+          transform: scale(0.7) translateY(40px);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1) translateY(0);
+          opacity: 1;
+        }
+      }
+
+      /* shimmer border */
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 28px;
+        background: conic-gradient(
+          from 0deg,
+          var(--pink),
+          var(--purple),
+          var(--sky),
+          var(--gold),
+          var(--pink)
+        );
+        padding: 2px;
+        -webkit-mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        animation: spinBorder 4s linear infinite;
+      }
+      @keyframes spinBorder {
+        to {
+          filter: hue-rotate(360deg);
+        }
+      }
+
+      /* close btn */
+      .close-btn {
+        position: absolute;
+        top: 14px;
+        right: 18px;
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 1.6rem;
+        cursor: pointer;
+        line-height: 1;
+        transition: color 0.2s;
+      }
+      .close-btn:hover {
+        color: #fff;
+      }
+
+      /* batch badge */
+      .batch-badge {
+        display: inline-block;
+        background: linear-gradient(90deg, var(--gold), #ffb300);
+        color: #1a0035;
+        font-weight: 900;
+        font-size: 0.75rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        padding: 5px 16px;
+        border-radius: 30px;
+        margin-bottom: 18px;
+      }
+
+      /* heart */
+      .heart-wrap {
+        position: relative;
+        display: inline-block;
+        margin: 10px 0 16px;
+      }
+      .big-heart {
+        font-size: 5.5rem;
+        line-height: 1;
+        display: inline-block;
+        animation: heartbeat 1.2s ease-in-out infinite;
+        filter: drop-shadow(0 0 18px rgba(255, 77, 141, 0.9));
+      }
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        14% {
+          transform: scale(1.2);
+        }
+        28% {
+          transform: scale(1);
+        }
+        42% {
+          transform: scale(1.15);
+        }
+        56% {
+          transform: scale(1);
+        }
+      }
+      .heart-rings span {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        border: 2px solid rgba(255, 77, 141, 0.5);
+        animation: ringOut 2s ease-out infinite;
+      }
+      .heart-rings span:nth-child(2) {
+        animation-delay: 0.6s;
+      }
+      .heart-rings span:nth-child(3) {
+        animation-delay: 1.2s;
+      }
+      @keyframes ringOut {
+        from {
+          width: 60px;
+          height: 60px;
+          opacity: 0.8;
+        }
+        to {
+          width: 160px;
+          height: 160px;
+          opacity: 0;
+        }
+      }
+
+      /* welcome text */
+      .welcome-to {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.55);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+      .card-title {
+        font-family: "Pacifico", cursive;
+        font-size: 2rem;
+        color: #fff;
+        text-shadow: 0 0 20px var(--sky);
+        margin-bottom: 20px;
+        line-height: 1.2;
+      }
+
+      .divider {
+        width: 60px;
+        height: 3px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, var(--pink), var(--gold));
+        margin: 0 auto 20px;
+      }
+
+      .msg {
+        color: rgba(255, 255, 255, 0.88);
+        font-size: 1rem;
+        line-height: 1.75;
+        margin-bottom: 22px;
+      }
+      .msg strong {
+        color: var(--gold);
+        font-weight: 900;
+      }
+      .msg em {
+        color: var(--sky);
+        font-style: normal;
+        font-weight: 700;
+      }
+
+      .signature {
+        font-family: "Pacifico", cursive;
+        font-size: 1.1rem;
+        color: var(--pink);
+        margin-top: 6px;
+      }
+
+      /* confetti stars */
+      .sparkles {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .sp {
+        position: absolute;
+        font-size: 1.1rem;
+        animation: floatSp var(--d) ease-in-out infinite var(--del);
+        opacity: 0;
+      }
+      @keyframes floatSp {
+        0% {
+          opacity: 0;
+          transform: translateY(0) rotate(0deg);
+        }
+        20% {
+          opacity: 1;
+        }
+        80% {
+          opacity: 0.6;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-90px) rotate(360deg);
+        }
+      }
+
+      /* ── BALLOONS ── */
+      .balloons {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 50;
+        overflow: hidden;
+      }
+      .balloon {
+        position: absolute;
+        bottom: -160px;
+        font-size: 3.2rem;
+        line-height: 1;
+        animation: riseUp var(--d) ease-in var(--del) forwards;
+        filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+      }
+      @keyframes riseUp {
+        0% {
+          transform: translateY(0) rotate(var(--tilt));
+          opacity: 1;
+        }
+        80% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-120vh) rotate(calc(var(--tilt) * -1));
+          opacity: 0;
+        }
+      }
+
+      /* ── CONFETTI ── */
+      .confetti-container {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 60;
+        overflow: hidden;
+      }
+      .confetti-piece {
+        position: absolute;
+        top: -20px;
+        width: 8px;
+        height: 14px;
+        border-radius: 2px;
+        animation: confettiFall var(--d) linear var(--del) forwards;
+      }
+      @keyframes confettiFall {
+        0% {
+          transform: translateY(0) rotate(0deg) translateX(0);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(110vh) rotate(720deg) translateX(var(--tx));
+          opacity: 0.2;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Stars -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Balloons container (filled on click) -->
+    <div class="balloons" id="balloons"></div>
+
+    <!-- Confetti container -->
+    <div class="confetti-container" id="confetti"></div>
+
+    <!-- Landing Page -->
+    <section id="landing">
+      <h1 class="landing-title">Freshers Party</h1>
+      <p class="landing-sub">Batch &nbsp;'24 &nbsp;✦&nbsp; Welcome Night</p>
+      <button class="btn-fresher" id="fresherBtn" onclick="showCard()">
+        <div class="btn-pulse"></div>
+        <span>🎉 I am a Fresher!</span>
+      </button>
+    </section>
+
+    <!-- Card Overlay -->
+    <div id="overlay">
+      <div class="card" id="card">
+        <button class="close-btn" onclick="closeCard()">✕</button>
+
+        <div class="sparkles" id="sparkles"></div>
+
+        <div class="batch-badge">✨ Batch of 2024 ✨</div>
+
+        <div class="heart-wrap">
+          <div class="heart-rings"><span></span><span></span><span></span></div>
+          <div class="big-heart">❤️</div>
+        </div>
+
+        <p class="welcome-to">You are Fresher's</p>
+        <h2 class="card-title">Love from<br />Your Seniors! 🎊</h2>
+
+        <div class="divider"></div>
+
+        <p class="msg">
+          The relationship between seniors and juniors is one of the most
+          beautiful aspects of college life. It is not about authority or fear,
+          but about guidance and connection. Seniors carry experience, while
+          juniors bring fresh energy—and when these two come together, something
+          amazing is created.
+        </p>
+
+        <div class="divider"></div>
+        <p class="signature">— Your Seniors, Batch '23 💜</p>
+      </div>
+    </div>
+
+    <script>
+      /* ── STARS ── */
+      (function () {
+        const s = document.getElementById("stars");
+        for (let i = 0; i < 120; i++) {
+          const el = document.createElement("div");
+          el.className = "star";
+          const sz = Math.random() * 2.5 + 0.5;
+          el.style.cssText = `
+      width:${sz}px; height:${sz}px;
+      top:${Math.random() * 100}%;
+      left:${Math.random() * 100}%;
+      --d:${(Math.random() * 3 + 1.5).toFixed(1)}s;
+      animation-delay:${(Math.random() * 4).toFixed(1)}s;
+    `;
+          s.appendChild(el);
+        }
+      })();
+
+      /* ── SPARKLES inside card ── */
+      function spawnSparkles() {
+        const wrap = document.getElementById("sparkles");
+        wrap.innerHTML = "";
+        const icons = ["✨", "⭐", "💫", "🌟", "✦", "❋"];
+        for (let i = 0; i < 18; i++) {
+          const el = document.createElement("div");
+          el.className = "sp";
+          el.textContent = icons[Math.floor(Math.random() * icons.length)];
+          el.style.cssText = `
+      left:${Math.random() * 100}%;
+      bottom:${Math.random() * 100}%;
+      --d:${(Math.random() * 3 + 2).toFixed(1)}s;
+      --del:${(Math.random() * 3).toFixed(1)}s;
+    `;
+          wrap.appendChild(el);
+        }
+      }
+
+      /* ── BALLOONS ── */
+      function launchBalloons() {
+        const wrap = document.getElementById("balloons");
+        wrap.innerHTML = "";
+        const emojis = ["🎈", "🎈", "🎈", "🎀", "🎊", "🎈", "🎈", "🎈"];
+        const colors = ["🔴", "🟡", "🟢", "🔵", "🟣", "🟠"];
+        for (let i = 0; i < 14; i++) {
+          const el = document.createElement("div");
+          el.className = "balloon";
+          el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          const tilt = (Math.random() * 30 - 15).toFixed(1);
+          el.style.cssText = `
+      left:${Math.random() * 92}%;
+      --d:${(Math.random() * 4 + 5).toFixed(1)}s;
+      --del:${(Math.random() * 2.5).toFixed(1)}s;
+      --tilt:${tilt}deg;
+    `;
+          wrap.appendChild(el);
+        }
+      }
+
+      /* ── CONFETTI ── */
+      function launchConfetti() {
+        const wrap = document.getElementById("confetti");
+        wrap.innerHTML = "";
+        const colors = [
+          "#ff4d8d",
+          "#ffd700",
+          "#00cfff",
+          "#8b2fc9",
+          "#ff7f50",
+          "#39ff14",
+          "#ff69b4",
+        ];
+        for (let i = 0; i < 70; i++) {
+          const el = document.createElement("div");
+          el.className = "confetti-piece";
+          el.style.cssText = `
+      left:${Math.random() * 100}%;
+      background:${colors[Math.floor(Math.random() * colors.length)]};
+      --d:${(Math.random() * 2 + 2).toFixed(1)}s;
+      --del:${(Math.random() * 1.5).toFixed(1)}s;
+      --tx:${(Math.random() * 160 - 80).toFixed(0)}px;
+      transform: rotate(${Math.random() * 360}deg);
+    `;
+          wrap.appendChild(el);
+        }
+      }
+
+      /* ── SHOW / CLOSE ── */
+      function showCard() {
+        document.getElementById("overlay").classList.add("show");
+        spawnSparkles();
+        launchBalloons();
+        launchConfetti();
+      }
+
+      function closeCard() {
+        document.getElementById("overlay").classList.remove("show");
+        document.getElementById("balloons").innerHTML = "";
+        document.getElementById("confetti").innerHTML = "";
+      }
+
+      // close on backdrop tap
+      document
+        .getElementById("overlay")
+        .addEventListener("click", function (e) {
+          if (e.target === this) closeCard();
+        });
+    </script>
+  </body>
+</html>
